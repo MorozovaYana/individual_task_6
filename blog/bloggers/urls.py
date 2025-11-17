@@ -18,9 +18,9 @@ re_path(r'^profiles/(?P<slug>[-\w]+)/$', views.profile_detail, name='profile_det
 re_path(r'^profiles/id/(?P<id>\d+)/$', views.profile_detail, name='profile_detail_id'),
 
 # news route — here we redirect to home
-path('news/', views.news_redirect, name='news_redirect'),
+# path('news/', views.news_redirect, name='news_redirect'),
 
 # optional: separate news page (if you prefer to show news at /news/ instead of redirect)
 # if you want this to be active, swap the two lines above: comment news_redirect and uncomment next:
-# path('news/', views.news_page, name='news_page'),
+path('news/', views.news_page, name='news'),
 ]

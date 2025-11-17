@@ -1,34 +1,50 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% block title %}Bloggers Info{% endblock %}</title>
-<style>
-body { font-family: Arial, sans-serif; margin: 18px; }
-header { margin-bottom: 18px; }
-table { border-collapse: collapse; width: 100%; }
-th, td { border: 1px solid #ddd; padding: 8px; }
-th { background: #f4f4f4; text-align: left; }
-a { color: #0066cc; text-decoration: none; }
-a:hover { text-decoration: underline; }
-.small { font-size: .9em; color: #555; }
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}Bloggers Info{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif; margin: 18px;
+        }
+        header {
+            margin-bottom: 18px;
+        }
+        table {
+            border-collapse: collapse; width: 100%;
+        }
+        th, td {
+            border: 1px solid #ddd; padding: 8px;
+        }
+        th {
+            background: #f4f4f4; text-align: left;
+        }
+        a {
+            color: #0066cc; text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .small {
+            font-size: .9em; color: #555;
+        }
+    </style>
 </head>
 <body>
-<header>
-<h1>Платформа про бук-блогерів</h1>
-<nav>
-<a href="{% url 'bloggers:home' %}">Головна</a> |
-<a href="{% url 'bloggers:profiles_list' %}">Профілі</a> |
-<a href="{% url 'bloggers:news_redirect' %}">Новини</a>
-</nav>
-</header>
-<main>
-{% block content %}{% endblock %}
-</main>
-<footer class="small">
-<p>2025 © Група Ісд-31 Морозова Яна</p>
-</footer>
+    <header>
+    <h1>Платформа про бук-блогерів</h1>
+    <nav>
+        <a href="{% url 'bloggers:home' %}">Головна</a> |
+        <a href="{% url 'bloggers:profiles_list' %}">Профілі</a> |
+        <a href="{% url 'bloggers:news' %}">Новини</a>
+    </nav>
+    </header>
+    <main>
+    {% block content %}{% endblock %}
+    </main>
+    <footer class="small">
+        <p>2025 © Група Ісд-31 Морозова Яна</p>
+    </footer>
 </body>
 </html>

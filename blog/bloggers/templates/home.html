@@ -4,37 +4,37 @@
 <h2>Огляд</h2>
 <p class="small">Коротка інформація та останні новини зі світу бук-блогерів.</p>
 
-<h3>Останні новини</h3>
-<table>
-<thead>
-<tr><th>Дата</th><th>Заголовок</th><th>Джерело</th></tr>
-</thead>
-<tbody>
-{% for n in latest_news %}
-<tr>
-<td>{{ n.date }}</td>
-<td>{{ n.title }}</td>
-<td>{{ n.source }}</td>
-</tr>
+    <h3>Останні новини</h3>
+    <table>
+    <thead>
+        <tr><th>Дата</th><th>Заголовок</th><th>Джерело</th></tr>
+    </thead>
+    <tbody>
+        {% for n in latest_news %}
+        <tr>
+        <td>{{ n.date }}</td>
+        <td>{{ n.title }}</td>
+        <td>{{ n.source }}</td>
+    </tr>
 {% empty %}
-<tr><td colspan="3">Новин поки немає.</td></tr>
-{% endfor %}
-</tbody>
-</table>
+    <tr><td colspan="3">Новин поки немає.</td></tr>
+    {% endfor %}
+    </tbody>
+    </table>
 
-<h3>Декілька профілів</h3>
-<table>
-<thead>
-<tr><th>Ім'я</th><th>Категорія</th><th>Коротко</th></tr>
-</thead>
-<tbody>
-{% for p in profiles %}
-<tr>
-<td><a href="{% url 'bloggers:profile_detail_slug' slug=p.slug %}">{{ p.name }}</a></td>
-<td>{{ p.category }}</td>
-<td>{{ p.short }}</td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
+    <h3>Декілька профілів</h3>
+        <table>
+            <thead>
+                <tr><th>Ім'я</th><th>Категорія</th><th>Коротко</th></tr>
+            </thead>
+            <tbody>
+                {% for p in profiles %}
+                <tr>
+                <td><a href="{% url 'bloggers:profile_detail_slug' slug=p.slug %}">{{ p.name }}</a></td>
+                <td>{{ p.category }}</td>
+                <td>{{ p.short }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 {% endblock %}

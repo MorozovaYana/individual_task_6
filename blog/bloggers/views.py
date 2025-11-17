@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse, HttpResponseNotFound
 from .data import STORE
 from django.urls import reverse
@@ -35,10 +35,9 @@ def profile_detail(request, slug=None, id=None):
     return render(request, 'profile_detail.html', {'profile': profile})
 
 
-def news_redirect(request):
-    """Redirect news page to home (requirement). Use permanent or temporary as needed."""
-    # example: redirect to homepage showing news there
-    return redirect(reverse('home'))
+# def news_redirect(request):
+#     return redirect ('bloggers:news')
+
 
 
 def news_page(request):
