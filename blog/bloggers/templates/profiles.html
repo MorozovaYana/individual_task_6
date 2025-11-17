@@ -1,28 +1,32 @@
 {% extends 'index.html' %}
 {% block title %}Профілі — Bloggers{% endblock %}
 {% block content %}
-<h2>Список блогерів</h2>
-<table>
-<thead>
-<tr><th>Ім'я</th><th>Категорія</th><th>Короткий опис</th><th>Соцмережі</th></tr>
-</thead>
-<tbody>
-{% for p in profiles %}
-<tr>
-<td><a href="{% url 'bloggers:profile_detail_slug' slug=p.slug %}">{{ p.name }}</a></td>
-<td>{{ p.category }}</td>
-<td>{{ p.short }}</td>
-<td>
-{% for k, v in p.social.items %}
-<a href="{{ v }}" target="_blank">{{ k }}</a>{% if not forloop.last %}, {% endif %}
-{% empty %}
-—
-{% endfor %}
-</td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
+    <h2>Список блогерів</h2>
+
+{% load static %}
+<img src="{% static 'images/books.png' %}" alt="photo library">
+    <table>
+        <thead>
+        <tr><th>Ім'я</th><th>Категорія</th><th>Короткий опис</th><th>Соцмережі</th></tr>
+        </thead>
+        <tbody>
+        {% for p in profiles %}
+        <tr>
+            <td><a href="{% url 'bloggers:profile_detail_slug' slug=p.slug %}">{{ p.name }}</a>
+            </td>
+            <td>{{ p.category }}</td>
+            <td>{{ p.short }}</td>
+            <td>
+            {% for k, v in p.social.items %}
+                <a href="{{ v }}" target="_blank">{{ k }}</a>{% if not forloop.last %}, {% endif %}
+            {% empty %}
+            —
+            {% endfor %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
 {% endblock %}
 
 

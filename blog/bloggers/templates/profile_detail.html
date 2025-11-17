@@ -1,34 +1,36 @@
 {% extends 'index.html' %}
 {% block title %}{{ profile.name }} — Профіль{% endblock %}
 {% block content %}
-<h2>{{ profile.name }}</h2>
-<p class="small">Категорія: {{ profile.category }}</p>
-<p>{{ profile.bio }}</p>
+    <h2>{{ profile.name }}</h2>
+    <p class="small">Категорія: {{ profile.category }}</p>
+    <p>{{ profile.bio }}</p>
 
-<h3>Останні публікації</h3>
-<table>
-<thead>
-<tr><th>Дата</th><th>Назва</th><th>Тип</th></tr>
-</thead>
-<tbody>
-{% for post in profile.posts %}
-<tr>
-<td>{{ post.date }}</td>
-<td>{{ post.title }}</td>
-<td>{{ post.type }}</td>
-</tr>
-{% empty %}
-<tr><td colspan="3">Публікацій немає.</td></tr>
-{% endfor %}
-</tbody>
-</table>
+    <h3>Останні публікації</h3>
+    <table>
+        <thead>
+            <tr><th>Дата</th><th>Назва</th><th>Тип</th></tr>
+        </thead>
+        <tbody>
+        {% for post in profile.posts %}
+            <tr>
+                <td>{{ post.date }}</td>
+                <td>{{ post.title }}</td>
+                <td>{{ post.type }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Публікацій немає.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
 <p class="small">Посилання на соцмережі:</p>
-<ul>
-{% for k, v in profile.social.items %}
-<li><a href="{{ v }}" target="_blank">{{ k }}</a></li>
-{% endfor %}
-</ul>
+    <ul>
+    {% for k, v in profile.social.items %}
+    <li><a href="{{ v }}" target="_blank">{{ k }}</a></li>
+    {% endfor %}
+    </ul>
 
 <p><a href="{% url 'bloggers:profiles_list' %}">Повернутися до списку профілів</a></p>
 {% endblock %}

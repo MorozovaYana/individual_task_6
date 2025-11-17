@@ -1,19 +1,22 @@
 {% extends 'index.html' %}
 {% block title %}Новини — Bloggers{% endblock %}
 {% block content %}
-<h2>Новини</h2>
-<table>
-<thead>
-<tr><th>Дата</th><th>Заголовок</th><th>Джерело</th></tr>
-</thead>
-<tbody>
-{% for n in news %}
-<tr>
-<td>{{ n.date }}</td>
-<td>{{ n.title }}</td>
-<td>{{ n.source }}</td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
+    <h2>Новини</h2>
+
+{% load static %}
+<img src="{% static 'images/BookNews.jpg' %}" alt="photo library">
+        <table>
+            <thead>
+                <tr><th>Дата</th><th>Заголовок</th><th>Джерело</th></tr>
+            </thead>
+            <tbody>
+            {% for n in news %}
+            <tr>
+                <td>{{ n.date }}</td>
+                <td>{{ n.title }}</td>
+                <td>{{ n.source }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
 {% endblock %}
