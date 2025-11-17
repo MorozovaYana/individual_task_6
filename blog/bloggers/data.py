@@ -53,9 +53,9 @@ class BloggerStore:
 
         # example news items (each item has id, title, source, date)
         self._news = [
-            {'id': 1, 'title': 'TechUA випустив огляд смартфона X', 'source': 'TechUA', 'date': '2025-11-01'},
-            {'id': 2, 'title': 'Olena Travel отримала нагороду за круті маршрути', 'source': 'Travel Mag', 'date': '2025-08-12'},
-            {'id': 3, 'title': 'Cooking with Svitlana зібрала 1M підписників', 'source': 'Foodie News', 'date': '2025-09-21'},
+            {'id': 1, 'title': 'svit.books розповідає як зекономити на акціях в книгарнях', 'source': 'svit.books', 'date': '2025-11-01'},
+            {'id': 2, 'title': 'eslavasabio виклала розпакування нової книжки', 'source': 'eslavasabio', 'date': '2025-08-12'},
+            {'id': 3, 'title': 'stepova_rusalka зробила новий косплей до фентезі-книги', 'source': 'stepova_rusalka', 'date': '2025-09-21'},
         ]
 
     def list_profiles(self):
