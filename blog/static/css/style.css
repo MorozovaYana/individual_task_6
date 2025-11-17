@@ -1,0 +1,54 @@
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #f7f7fc;
+    margin: 18px;
+}
+
+header {
+    margin-bottom: 18px;
+}
+
+/*table {*/
+/*    border-collapse: collapse;*/
+/*    width: 100%;*/
+/*    background: #ffffff;*/
+/*}*/
+
+/*th, td {*/
+/*    border: 1px solid #ccc;*/
+/*    padding: 8px;*/
+/*}*/
+
+th {
+    background: #e0e7ff; /* світлий фіолетовий фон */
+    font-weight: bold;
+}
+
+td {
+    background: #fafbff; /* світліший фон рядків */
+}
+
+a {
+    color: #3b5bdb; /* синьо-фіолетовий */
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.small {
+    font-size: .9em;
+    color: #555;
+}
+
+table {
+    border: 2px solid black !important;
+    background: white !important;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid black !important;
+    padding: 8px;
+}
